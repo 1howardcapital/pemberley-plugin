@@ -1,0 +1,81 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-29'
+  last-reviewed: '2026-12-29'
+  url: https://raw.githubusercontent.com/1howardcapital/pemberley-plugin/main/.github/security-insights.yml
+
+project:
+  name: Pemberley for Claude
+  homepage: https://pemberley.ai/claude
+  administrators:
+    - name: dan1hc
+      affiliation: 1 Howard Capital
+      email: support@pemberley.ai
+      social: https://github.com/dan1hc
+      primary: true
+  documentation:
+    quickstart-guide: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md
+    detailed-guide: https://github.com/1howardcapital/pemberley-plugin/blob/main/docs/design.md
+    release-process: https://github.com/1howardcapital/pemberley-plugin/blob/main/CONTRIBUTING.md
+    support-policy: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md
+    signature-verification: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md
+  repositories:
+    - name: pemberley-plugin
+      url: https://github.com/1howardcapital/pemberley-plugin
+      comment: The plugin. The project has no other public repository.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    contact:
+      name: Pemberley support
+      email: support@pemberley.ai
+      primary: true
+    policy: https://github.com/1howardcapital/pemberley-plugin/blob/main/SECURITY.md
+
+repository:
+  url: https://github.com/1howardcapital/pemberley-plugin
+  status: active
+  accepts-change-request: true
+  accepts-automated-change-request: true
+  no-third-party-packages: true
+  core-team:
+    - name: dan1hc
+      affiliation: 1 Howard Capital
+      email: support@pemberley.ai
+      social: https://github.com/dan1hc
+      primary: true
+  documentation:
+    contributing-guide: https://github.com/1howardcapital/pemberley-plugin/blob/main/CONTRIBUTING.md
+    security-policy: https://github.com/1howardcapital/pemberley-plugin/blob/main/SECURITY.md
+    governance: https://github.com/1howardcapital/pemberley-plugin/blob/main/MAINTAINERS.md
+    dependency-management-policy: https://github.com/1howardcapital/pemberley-plugin/blob/main/SECURITY.md
+  license:
+    url: https://github.com/1howardcapital/pemberley-plugin/blob/main/LICENSE
+    expression: MIT
+  release:
+    changelog: https://github.com/1howardcapital/pemberley-plugin/blob/main/CHANGELOG.md
+    automated-pipeline: true
+    distribution-points:
+      - uri: https://github.com/1howardcapital/pemberley-plugin/releases
+        comment: Releases, each with a signed statement of where it was built
+  security:
+    assessments:
+      self:
+        evidence: https://github.com/1howardcapital/pemberley-plugin/blob/main/docs/design.md
+        date: '2026-12-29'
+        comment: The threats considered, what stops each, and what remains.
+    champions:
+      - name: dan1hc
+        email: support@pemberley.ai
+        primary: true
+    tools:
+      - name: CodeQL
+        type: SAST
+        rulesets: [security-and-quality]
+        results: {}
+        integration: {adhoc: false, ci: true, release: false}
+      - name: Dependency review
+        type: SCA
+        rulesets: [default]
+        results: {}
+        integration: {adhoc: false, ci: true, release: false}

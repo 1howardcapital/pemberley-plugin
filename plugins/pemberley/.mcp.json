@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pemberley": {
+      "type": "http",
+      "url": "https://api.pemberley.ai/mcp/claude"
+    }
+  }
+}

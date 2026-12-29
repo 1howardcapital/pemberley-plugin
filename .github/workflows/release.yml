@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # makes the release
+      id-token: write # signs the statement of where it was built
+      attestations: write # publishes that statement
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover tests --verbose
+      - name: The tag is this version's, on main
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("plugins/pemberley/.claude-plugin/plugin.json"))["version"])')
+          test "$TAG" = "v$version"
+          git merge-base --is-ancestor HEAD origin/main
+          echo "ZIP=pemberley-$version.zip" >> "$GITHUB_ENV"
+      - name: Pack the plugin and its notes
+        run: |
+          git archive --format=zip --output "$ZIP" HEAD plugins/pemberley
+          awk -v heading="## ${TAG#v}" '$0 == heading { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+      - id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ env.ZIP }}
+      - name: Publish
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          cp "$BUNDLE" "$ZIP.intoto.jsonl"
+          sha256sum "$ZIP" > "$ZIP.sha256"
+          gh release create "$TAG" "$ZIP" "$ZIP.intoto.jsonl" "$ZIP.sha256" \
+            --verify-tag --title "$TAG" --notes-file notes.md

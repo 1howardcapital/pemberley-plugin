@@ -1,0 +1,15 @@
+{
+  "name": "pemberley",
+  "description": "Pemberley, marketing worked by your own Claude",
+  "owner": {
+    "name": "1 Howard Capital",
+    "email": "support@pemberley.ai"
+  },
+  "plugins": [
+    {
+      "name": "pemberley",
+      "source": "./plugins/pemberley",
+      "description": "Plan, launch and run a business's marketing: your Claude does the thinking, Pemberley keeps the plan, the ad accounts and the approvals."
+    }
+  ]
+}

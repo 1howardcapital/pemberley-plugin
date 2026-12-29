@@ -1,0 +1,20 @@
+{
+  "name": "pemberley",
+  "version": "0.1.0",
+  "description": "Plan, launch and run a business's marketing: your Claude does the thinking, Pemberley keeps the plan, the ad accounts and the approvals.",
+  "author": {
+    "name": "1 Howard Capital",
+    "email": "support@pemberley.ai",
+    "url": "https://pemberley.ai"
+  },
+  "homepage": "https://pemberley.ai/claude",
+  "repository": "https://github.com/1howardcapital/pemberley-plugin",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "advertising",
+    "plan"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://pemberley.ai/privacy"
+}
