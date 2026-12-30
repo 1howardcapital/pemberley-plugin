@@ -47,8 +47,11 @@ gh attestation verify pemberley-0.1.0.zip \
 It passes only if this repository's own release workflow built that exact
 file. Nothing else publishes a release.
 
-The newest version is the one supported, with fixes and security updates.
-When a new version is out, the one before it gets no more.
+## Support
+
+The newest release is supported, with fixes and security updates, until the
+next one is out. From then on the older one gets neither. Claude Code brings
+you the newest when you run `claude plugin update pemberley@pemberley`.
 
 ## Help, ideas and security
 

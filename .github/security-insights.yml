@@ -17,8 +17,8 @@ project:
     quickstart-guide: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md
     detailed-guide: https://github.com/1howardcapital/pemberley-plugin/blob/main/docs/design.md
     release-process: https://github.com/1howardcapital/pemberley-plugin/blob/main/CONTRIBUTING.md
-    support-policy: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md
-    signature-verification: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md
+    support-policy: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md#support
+    signature-verification: https://github.com/1howardcapital/pemberley-plugin/blob/main/README.md#releases
   repositories:
     - name: pemberley-plugin
       url: https://github.com/1howardcapital/pemberley-plugin

@@ -29,27 +29,41 @@ names the versions it touches.
 
 ## How this repository is kept safe
 
-**Changes.** Nobody can push to `main`, its owner included. Every change is a
-pull request that passes the tests, code scanning and the dependency check.
-A change from anyone but the owner also needs the owner's review.
+### Changes
 
-**Secrets.** The repository holds none and its workflows use none beyond the
-short-lived token GitHub gives each run. GitHub refuses a push that contains
-a known kind of key. If one ever got in, it would be revoked and replaced
-that day, then removed.
+Nobody can push to `main`, its owner included. Every change is a pull request
+that must pass the tests, code scanning and the dependency check before it is
+merged. A change from anyone but the owner also needs the owner's review.
 
-**Dependencies.** The plugin has none. The workflows use a few GitHub
-Actions, each fixed to an exact commit and updated by Dependabot. A pull
-request is blocked if it adds a dependency that is known to be malicious,
-has a known vulnerability of any severity, or has a licence outside the list
-in [`.github/workflows/dependencies.yml`](.github/workflows/dependencies.yml).
-A vulnerability found later in one already in use is fixed within 30 days,
-and always before the next release.
+### Secrets and credentials
 
-**Code scanning.** CodeQL reads every change. One with an open alert can't be
-merged until the alert is fixed, or dismissed with a written reason because
-it isn't exploitable here.
+The repository holds none. Its workflows use none beyond the short-lived
+token GitHub gives each run, which can only read unless a job says otherwise.
+GitHub refuses a push that contains a known kind of key. If a secret ever got
+in, it would be revoked and replaced that day, then removed.
 
-**Releases.** Only the release workflow makes one, from a commit on `main`.
-A release and its tag can't be changed afterwards. The
-[README](README.md#releases) says how to check one.
+### Dependencies
+
+The plugin has none. The workflows use a few GitHub Actions, each fixed to an
+exact commit and updated by Dependabot.
+
+- Every change is checked. A pull request is blocked if it adds a malicious
+  dependency, one with a known vulnerability of any severity, low included,
+  or one whose licence is not on the approved list in
+  [`dependencies.yml`](.github/workflows/dependencies.yml).
+- A vulnerability or an unapproved license found later in a dependency
+  already in use must be fixed within 30 days, and always before a release.
+- The one exception is a vulnerability that is not exploitable here. It must
+  be declared, with the reason, where the alert is dismissed.
+
+### Code scanning (SAST)
+
+CodeQL reads every change. SAST findings of any severity, low included, must
+be fixed before merging. The one exception is a finding that is not
+exploitable here, dismissed with the reason written down.
+
+### Releases
+
+Only the release workflow makes one, from a commit on `main`. A release and
+its tag can't be changed afterwards. The [README](README.md#releases) says
+how to check one.
