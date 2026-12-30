@@ -74,6 +74,26 @@ class Plugin(unittest.TestCase):
         )
         self.assertNotIn('!`', body)
 
+    def test_its_text_holds_no_command_and_its_skill_no_address(self):
+        # Claude's directory refuses a plugin for these words anywhere in its
+        # files, however harmless. What needs them goes in the repository's
+        # README. An address in the skill can hold up a later version.
+        refused = re.compile(
+            r'install|npm|npx|\bpip|\buvx?\b|brew|curl|wget|\bbash\b|\bshell\b'
+            r'|\bscript|\bhook|claude plugin|start claude|(?<!\S)`?/[a-z]'
+            r'|```|~~~|\$\{?\w|(?<!\S)--?[a-z]|&#?\w+;'
+            r'|\.mcp\.json|settings\.json|claude\.md|agents\.md|\.env\b',
+            re.IGNORECASE,
+        )
+        for path in PLUGIN.rglob('*'):
+            if path.suffix not in {'.md', '.json'}:
+                continue
+            with self.subTest(file=path.name):
+                text = path.read_text('utf-8')
+                self.assertEqual(refused.findall(text), [])
+        skill = (PLUGIN / 'skills/marketing/SKILL.md').read_text('utf-8')
+        self.assertEqual(re.findall(r'https?:|\b\w+\.[a-z]{2,}\b', skill), [])
+
     def test_it_links_only_to_known_places_over_https(self):
         for path in PLUGIN.rglob('*'):
             if path.suffix not in {'.md', '.json'}:

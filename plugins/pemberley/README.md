@@ -7,28 +7,24 @@ approve it.
 
 ## Using it
 
-```bash
-claude plugin install pemberley --marketplace 1howardcapital/pemberley-plugin
-```
+Ask Claude, in your own words:
 
-Start Claude Code and ask, in your own words:
-
-- "Make a marketing plan for my shop, quillmoorcoffee.com."
+- "Make a marketing plan for my coffee shop. Here is its site."
 - "What did my ads spend this week, and what did they bring in?"
 - "Get my ads ready to launch."
 
-You can also type `/pemberley:marketing`. Making a plan needs no account.
-When a step needs your Pemberley account, sign in from `/mcp`.
+Making a plan needs no account. When a step needs your Pemberley account,
+Claude tells you to sign in.
 
 ## What it includes
 
 - **A skill**, `marketing`: how to make a plan worth acting on, and how to
   run it.
-- **Pemberley's server**, `https://api.pemberley.ai/mcp/claude`: the plan,
+- **A connection to Pemberley's server**, at api.pemberley.ai: the plan,
   your ad accounts, approvals and results.
 
-It runs no program, script or hook on your computer. The one place it
-connects to is Pemberley's server.
+It is only text and one picture, and nothing in it runs on your computer.
+The one place it connects to is Pemberley's server.
 
 ## What its tools can do
 
@@ -77,8 +73,8 @@ only the ad accounts you connect to it, and records every call it makes to
 them, which you can read. The [Privacy Policy](https://pemberley.ai/privacy)
 says what is kept and for how long.
 
-To stop, run `claude plugin uninstall pemberley@pemberley`. What you saved
-stays in your Pemberley account.
+To stop, remove the plugin from Claude. What you saved stays in your
+Pemberley account.
 
 ## Help
 
