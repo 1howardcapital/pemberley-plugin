@@ -51,15 +51,16 @@ exact commit and updated by Dependabot.
   dependency, one with a known vulnerability of any severity, low included,
   or one whose licence is not on the approved list in
   [`dependencies.yml`](.github/workflows/dependencies.yml).
-- A vulnerability or an unapproved license found later in a dependency
-  already in use must be fixed within 30 days, and always before a release.
+- A dependency already in use can turn out to have a vulnerability or an
+  unapproved license. It must be fixed or replaced within 30 days, whether
+  rated critical, high, medium or low, and always before a release.
 - The one exception is a vulnerability that is not exploitable here. It must
   be declared, with the reason, where the alert is dismissed.
 
 ### Code scanning (SAST)
 
-CodeQL reads every change. SAST findings of any severity, low included, must
-be fixed before merging. The one exception is a finding that is not
+CodeQL reads every change. Critical, high, medium and low severity findings
+must all be fixed before merging. The one exception is a finding that is not
 exploitable here, dismissed with the reason written down.
 
 ### Releases
