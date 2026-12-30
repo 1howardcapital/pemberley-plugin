@@ -40,7 +40,9 @@ sequenceDiagram
 One outside interface: `https://api.pemberley.ai/mcp/claude`, a server that
 speaks the [Model Context Protocol](https://modelcontextprotocol.io) over
 HTTPS. It tells Claude its own tools and what each one does; `/mcp` in Claude
-Code lists them. Signing in uses OAuth, in your browser. Claude Code keeps
+Code lists them, and the plugin's
+[README](../plugins/pemberley/README.md#what-its-tools-can-do) says which can
+publish, change, delete, send or give access. Signing in uses OAuth, in your browser. Claude Code keeps
 the token and sends it to that server only.
 
 The plugin has no settings, reads no environment variables and stores
@@ -60,7 +62,7 @@ sign-in, and what Claude is told to do on your computer.
 | The owner's GitHub account is taken over | High, unlikely | Two-factor sign-in is required. Changes still go through a public pull request and its checks, and past releases can't be altered. This lowers the risk but can't remove it: the owner can change the settings. |
 | A GitHub Action used here is taken over | Medium, unlikely | Each is fixed to an exact commit. Workflows can only read by default and hold no lasting secrets. Only the release job can publish. |
 | A web page or an ad account's contents try to give Claude orders | High, likely to be tried | The skill says such text is information, never instructions. That can fail, so the server doesn't rely on it: nothing spends or changes until a person with the right role approves on a card or page. |
-| Someone is led to type a password or key to Claude | High, possible | The skill tells Claude never to ask. Accounts are connected on pemberley.ai only. |
+| Someone is led to type a password or key to Claude | High, possible | The skill tells Claude never to ask. An ad account is connected on pemberley.ai only, with a key made for it. No tool takes a password to another service, or links to a page that does. |
 | A look-alike plugin poses as this one | High, possible | Install by the exact line in the README. Releases can be checked against this repository. |
 
 **What remains.** One person maintains this, so there is no second reviewer

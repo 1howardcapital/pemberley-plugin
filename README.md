@@ -39,7 +39,7 @@ has a version number, notes, the plugin as a zip and a signed statement of
 where the zip was built. To check a zip you downloaded:
 
 ```bash
-gh attestation verify pemberley-0.1.0.zip \
+gh attestation verify pemberley-0.1.1.zip \
   --repo 1howardcapital/pemberley-plugin \
   --signer-workflow 1howardcapital/pemberley-plugin/.github/workflows/release.yml
 ```
