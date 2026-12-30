@@ -2,6 +2,12 @@
 
 Security fixes are marked **Security**.
 
+## 0.1.2
+
+- The plugin's own files hold no commands: Claude's directory lists no plugin
+  whose text has any. How to add, sign in to and remove it in Claude Code is
+  in the repository's README.
+
 ## 0.1.1
 
 - The README says what the server's tools can do for you: publish, spend,

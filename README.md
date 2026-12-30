@@ -16,9 +16,14 @@ This needs Claude Code 2.1.292 or later. On an older version, run
 `claude plugin marketplace add 1howardcapital/pemberley-plugin` first, then
 `claude plugin install pemberley@pemberley`.
 
+Then ask for a marketing plan in your own words, or type
+`/pemberley:marketing`. When a step needs your Pemberley account, sign in
+from `/mcp`. To remove the plugin, run
+`claude plugin uninstall pemberley@pemberley`.
+
 In the Claude app, add it from [pemberley.ai/claude](https://pemberley.ai/claude).
 
-**[How to use it, what it costs, and what it reads and keeps](plugins/pemberley/README.md)**
+**[What it can do, what it costs, and what it reads and keeps](plugins/pemberley/README.md)**
 
 ## What is here
 
@@ -39,7 +44,7 @@ has a version number, notes, the plugin as a zip and a signed statement of
 where the zip was built. To check a zip you downloaded:
 
 ```bash
-gh attestation verify pemberley-0.1.1.zip \
+gh attestation verify pemberley-0.1.2.zip \
   --repo 1howardcapital/pemberley-plugin \
   --signer-workflow 1howardcapital/pemberley-plugin/.github/workflows/release.yml
 ```
