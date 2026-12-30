@@ -63,7 +63,7 @@ repository:
       self:
         evidence: https://github.com/1howardcapital/pemberley-plugin/blob/main/docs/design.md
         date: '2026-12-29'
-        comment: The threat model and attack surface: what could go wrong, what stops it, and what remains.
+        comment: The threat model and attack surface, with what stops each threat and what remains.
     champions:
       - name: dan1hc
         email: support@pemberley.ai
